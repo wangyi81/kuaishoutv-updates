@@ -1,0 +1,72 @@
+name: publish-kuaishoutv
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/release-request.json
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK and update manifest
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 -o /tmp/app.apk "$(node -p "require('./.github/release-request.json').apkUrl")"
+          head -c 2 /tmp/app.apk | od -An -tx1 | tr -d ' \n' | grep -qi '^504b'
+          node - <<'NODE'
+          const fs=require('fs'),cp=require('child_process'),r=require('./.github/release-request.json');
+          const [owner,repo]=process.env.GITHUB_REPOSITORY.split('/');
+          const hash=cp.execSync('sha256sum /tmp/app.apk').toString().trim().split(/\s+/)[0].toLowerCase();
+          if(r.sha256 && r.sha256.toLowerCase()!==hash) throw new Error('sha256 mismatch');
+          const size=fs.statSync('/tmp/app.apk').size, apkRel=`apk/kuaishoutv-${r.versionName}.apk`;
+          fs.mkdirSync('apk',{recursive:true}); fs.copyFileSync('/tmp/app.apk',apkRel); fs.copyFileSync('/tmp/app.apk','apk/kuaishoutv-latest.apk');
+          const raw=`https://raw.githubusercontent.com/${owner}/${repo}/main/${apkRel}`;
+          const mirrors=[`https://cdn.jsdelivr.net/gh/${owner}/${repo}@main/${apkRel}`,`https://fastly.jsdelivr.net/gh/${owner}/${repo}@main/${apkRel}`,`https://gh-proxy.org/${raw}`,`https://gh-proxy.com/${raw}`,raw,`https://${owner}.github.io/${repo}/${apkRel}`];
+          const changelog=Array.isArray(r.changelog)?r.changelog:[];
+          const m={schema:1,appId:'com.kuaishoutv.tv',appName:'快手TV',versionCode:Number(r.versionCode),versionName:String(r.versionName),size,sha256:hash,apkPath:apkRel,latestApkPath:'apk/kuaishoutv-latest.apk',url:mirrors[0],mirrors,notes:changelog.join('\n'),changelog,force:!!r.force,minSupportedVersionCode:Number(r.minSupportedVersionCode||1),publishedAt:new Date().toISOString()};
+          let h={schema:1,appId:'com.kuaishoutv.tv',appName:'快手TV',releases:[]};
+          if(fs.existsSync('history.json')){try{h=JSON.parse(fs.readFileSync('history.json','utf8'))}catch(_){}}
+          if(!Array.isArray(h.releases))h.releases=[];
+          h.releases=h.releases.filter(x=>x.versionCode!==m.versionCode);
+          h.releases.unshift({versionCode:m.versionCode,versionName:m.versionName,size,sha256:hash,apkPath:apkRel,latestApkPath:m.latestApkPath,notes:m.notes,changelog,force:m.force,publishedAt:m.publishedAt});
+          fs.writeFileSync('latest.json',JSON.stringify(m,null,2)+'\n'); fs.writeFileSync('history.json',JSON.stringify(h,null,2)+'\n');
+          console.log('manifest',m.versionName,hash,size);
+          NODE
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name='KuaishouTV Release' -c user.email='release@local' commit -m "release: v$(node -p "require('./.github/release-request.json').versionName")"
+          fi
+          git push origin HEAD:main
+      - name: Sync GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VN=$(node -p "require('./.github/release-request.json').versionName")
+          if ! gh release view "v$VN" >/dev/null 2>&1; then
+            node - <<'NODE' > /tmp/notes.md
+            const r=require('./.github/release-request.json');
+            console.log('快手TV v'+r.versionName+'（versionCode '+r.versionCode+'）\n');
+            console.log('- 大小：'+(r.size/1024/1024).toFixed(2)+' MB');
+            console.log('- SHA-256：'+(r.sha256||''));
+            console.log('\n更新内容：');
+            for(const c of (r.changelog||[])) console.log('- '+c);
+            NODE
+            gh release create "v$VN" "apk/kuaishoutv-$VN.apk" --title "快手TV v$VN" --notes-file /tmp/notes.md
+          fi
+      - name: Try enable GitHub Pages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            gh api -X POST "repos/${{ github.repository }}/pages" -f 'source[branch]=main' -f 'source[path]=/' || true
+          fi
