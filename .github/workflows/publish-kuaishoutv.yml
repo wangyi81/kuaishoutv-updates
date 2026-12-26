@@ -62,8 +62,10 @@ jobs:
               echo ""
               echo "完整更新服务和 APK：https://github.com/$GITHUB_REPOSITORY"
             } > /tmp/notes.md
-            gh release create "v$VN" "apk/kuaishoutv-$VN.apk" --title "快手TV v$VN" --notes-file /tmp/notes.md
+            gh release create "v$VN" --title "快手TV v$VN" --notes-file /tmp/notes.md
           fi
+          # 补传/覆盖 APK 资产，避免 Release 已创建但 APK 资产 404
+          gh release upload "v$VN" "apk/kuaishoutv-$VN.apk" --clobber
       - name: Try enable GitHub Pages
         continue-on-error: true
         env:
