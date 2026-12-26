@@ -52,14 +52,14 @@ jobs:
           set -euo pipefail
           VN=$(node -p "require('./.github/release-request.json').versionName")
           if ! gh release view "v$VN" >/dev/null 2>&1; then
-            node - <<'NODE' > /tmp/notes.md
-            const r=require('./.github/release-request.json');
-            console.log('快手TV v'+r.versionName+'（versionCode '+r.versionCode+'）\n');
-            console.log('- 大小：'+(r.size/1024/1024).toFixed(2)+' MB');
-            console.log('- SHA-256：'+(r.sha256||''));
-            console.log('\n更新内容：');
-            for(const c of (r.changelog||[])) console.log('- '+c);
-            NODE
+            {
+              echo "快手TV v$VN"
+              echo ""
+              echo "更新内容："
+              node -e "for (const c of (require('./.github/release-request.json').changelog||[])) console.log('- ' + c)"
+              echo ""
+              echo "完整更新服务和 APK：https://github.com/$GITHUB_REPOSITORY"
+            } > /tmp/notes.md
             gh release create "v$VN" "apk/kuaishoutv-$VN.apk" --title "快手TV v$VN" --notes-file /tmp/notes.md
           fi
       - name: Try enable GitHub Pages
