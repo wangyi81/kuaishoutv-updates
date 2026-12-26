@@ -3,6 +3,7 @@
 这是「快手TV（`com.kuaishoutv.tv`）」的公开更新服务器：不运行后端进程，只放版本清单 `latest.json`、历史记录和签名 APK，客户端通过 GitHub / jsDelivr / gh-proxy 多线路读取并下载更新。
 
 - **下载页（Releases）**：<https://github.com/wangyi81/kuaishoutv-updates/releases>
+- 最新版 v2.5.28：<https://github.com/wangyi81/kuaishoutv-updates/releases/tag/v2.5.28>
 - 更新清单：<https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/latest.json>
 - 仓库地址：<https://github.com/wangyi81/kuaishoutv-updates>
 
@@ -14,7 +15,6 @@
 | `history.json` | 历史版本记录 |
 | `apk/kuaishoutv-<版本>.apk` | 每个版本的已签名安装包 |
 | `apk/kuaishoutv-latest.apk` | 始终等于最新版，固定下载链接 |
-| `index.html` | 下载落地页源码（可开启 GitHub Pages 使用） |
 | `.github/workflows/publish-kuaishoutv.yml` | 云端发布工作流：下载 APK → 校验 → 更新清单/历史 → 推送 → 建 Release |
 
 ## 更新方式
