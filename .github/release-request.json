@@ -1,0 +1,12 @@
+{
+  "apkUrl": "https://aka.doubaocdn.com/s/poZKnpzQho",
+  "versionCode": 49,
+  "versionName": "2.5.28",
+  "size": 15137441,
+  "sha256": "8d164bd2eedafcdcd9119986fff30138e9db4d518d5b3abd7750a4140b9bc673",
+  "changelog": [
+    "改用账号专属 GitHub 更新仓库 wangyi81/kuaishoutv-updates（含下载页、Releases 与 latest.json）",
+    "客户端自动检查公网版本、多镜像回退下载并校验 SHA-256 后安装",
+    "继续保留直播画质多线路汇总与蓝光 Plus 高帧率选项修复"
+  ]
+}
