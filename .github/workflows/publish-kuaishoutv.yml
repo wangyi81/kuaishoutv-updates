@@ -29,9 +29,11 @@ jobs:
           const size=fs.statSync('/tmp/app.apk').size, apkRel=`apk/kuaishoutv-${r.versionName}.apk`;
           fs.mkdirSync('apk',{recursive:true}); fs.copyFileSync('/tmp/app.apk',apkRel); fs.copyFileSync('/tmp/app.apk','apk/kuaishoutv-latest.apk');
           const raw=`https://raw.githubusercontent.com/${owner}/${repo}/main/${apkRel}`;
-          const mirrors=[`https://cdn.jsdelivr.net/gh/${owner}/${repo}@main/${apkRel}`,`https://fastly.jsdelivr.net/gh/${owner}/${repo}@main/${apkRel}`,`https://gh-proxy.org/${raw}`,`https://gh-proxy.com/${raw}`,raw,`https://${owner}.github.io/${repo}/${apkRel}`];
+          // 国内电视网络优先走直链 CDN + 加速代理，jsDelivr/raw 作为备用镜像
+          const mirrors=[r.apkUrl,`https://gh-proxy.org/${raw}`,`https://gh-proxy.com/${raw}`,`https://cdn.jsdelivr.net/gh/${owner}/${repo}@main/${apkRel}`,`https://fastly.jsdelivr.net/gh/${owner}/${repo}@main/${apkRel}`,raw,`https://${owner}.github.io/${repo}/${apkRel}`].filter(u=>typeof u==='string'&&u.startsWith('http'));
+          const uniqMirrors=[...new Set(mirrors)];
           const changelog=Array.isArray(r.changelog)?r.changelog:[];
-          const m={schema:1,appId:'com.kuaishoutv.tv',appName:'快手TV',versionCode:Number(r.versionCode),versionName:String(r.versionName),size,sha256:hash,apkPath:apkRel,latestApkPath:'apk/kuaishoutv-latest.apk',url:mirrors[0],mirrors,notes:changelog.join('\n'),changelog,force:!!r.force,minSupportedVersionCode:Number(r.minSupportedVersionCode||1),publishedAt:new Date().toISOString()};
+          const m={schema:1,appId:'com.kuaishoutv.tv',appName:'快手TV',versionCode:Number(r.versionCode),versionName:String(r.versionName),size,sha256:hash,apkPath:apkRel,latestApkPath:'apk/kuaishoutv-latest.apk',url:uniqMirrors[0],mirrors:uniqMirrors,notes:changelog.join('\n'),changelog,force:!!r.force,minSupportedVersionCode:Number(r.minSupportedVersionCode||1),publishedAt:new Date().toISOString()};
           let h={schema:1,appId:'com.kuaishoutv.tv',appName:'快手TV',releases:[]};
           if(fs.existsSync('history.json')){try{h=JSON.parse(fs.readFileSync('history.json','utf8'))}catch(_){}}
           if(!Array.isArray(h.releases))h.releases=[];
