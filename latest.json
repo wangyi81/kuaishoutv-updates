@@ -2,28 +2,28 @@
   "schema": 1,
   "appId": "com.kuaishoutv.tv",
   "appName": "快手TV",
-  "versionCode": 50,
-  "versionName": "2.5.29",
+  "versionCode": 51,
+  "versionName": "2.5.30",
   "size": 15137441,
-  "sha256": "31812fd415492dd3ab14567177191ac421217f0a007f21bbad3f6e6318e6221e",
-  "apkPath": "apk/kuaishoutv-2.5.29.apk",
+  "sha256": "29671bad52a434a1a7a9da287dc0734b766ead3043153d6848747167bd0a74ee",
+  "apkPath": "apk/kuaishoutv-2.5.30.apk",
   "latestApkPath": "apk/kuaishoutv-latest.apk",
-  "url": "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.29.apk",
+  "url": "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.30.apk",
   "mirrors": [
-    "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.29.apk",
-    "https://fastly.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.29.apk",
-    "https://gh-proxy.org/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.29.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.29.apk",
-    "https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.29.apk",
-    "https://wangyi81.github.io/kuaishoutv-updates/apk/kuaishoutv-2.5.29.apk"
+    "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.30.apk",
+    "https://fastly.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.30.apk",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.30.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.30.apk",
+    "https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.30.apk",
+    "https://wangyi81.github.io/kuaishoutv-updates/apk/kuaishoutv-2.5.30.apk"
   ],
-  "notes": "修复图文/图集作品被过滤吞掉：主页、喜欢、收藏列表正常显示图文标记，点开可全屏看图并用左右键切换图片\n他人主页开放 作品 / 喜欢 / 收藏 标签：对方公开的点赞、收藏作品可正常查看；未公开时给出明确提示，不再误显示本机收藏\n图文作品也支持评论、点赞、收藏和查看发布者主页",
+  "notes": "修复检查更新偶发检测不到新版本：多镜像并发查询并取最高版本号，不再被第一个镜像的旧缓存误判为最新版\n兼容历史保存的自定义更新地址，避免旧地址挡住默认公网更新源\n保留 2.5.29 图文/图集浏览与他人主页公开点赞、收藏查看功能",
   "changelog": [
-    "修复图文/图集作品被过滤吞掉：主页、喜欢、收藏列表正常显示图文标记，点开可全屏看图并用左右键切换图片",
-    "他人主页开放 作品 / 喜欢 / 收藏 标签：对方公开的点赞、收藏作品可正常查看；未公开时给出明确提示，不再误显示本机收藏",
-    "图文作品也支持评论、点赞、收藏和查看发布者主页"
+    "修复检查更新偶发检测不到新版本：多镜像并发查询并取最高版本号，不再被第一个镜像的旧缓存误判为最新版",
+    "兼容历史保存的自定义更新地址，避免旧地址挡住默认公网更新源",
+    "保留 2.5.29 图文/图集浏览与他人主页公开点赞、收藏查看功能"
   ],
   "force": false,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-26T05:23:32.519Z"
+  "publishedAt": "2026-12-26T05:29:41.508Z"
 }
