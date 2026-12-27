@@ -47,7 +47,12 @@ jobs:
             git -c user.name='KuaishouTV Release' -c user.email='release@local' commit -m "release: v$(node -p "require('./.github/release-request.json').versionName")"
           fi
           git push origin HEAD:main
+      - name: Check whether GitHub Release is allowed
+        id: release_policy
+        run: |
+          echo "create=$(node -p "require('./.github/release-request.json').createRelease === true ? 'true' : 'false'")" >> "$GITHUB_OUTPUT"
       - name: Sync GitHub Release
+        if: steps.release_policy.outputs.create == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
