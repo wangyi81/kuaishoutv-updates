@@ -19,7 +19,8 @@ jobs:
       - name: Download APK and update manifest
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 2 -o /tmp/app.apk "$(node -p "require('./.github/release-request.json').apkUrl")"
+          curl -4 -fL --connect-timeout 15 --max-time 180 --retry 2 --retry-delay 2 -o /tmp/app.apk "$(node -p "require('./.github/release-request.json').apkUrl")"
+          ls -l /tmp/app.apk
           head -c 2 /tmp/app.apk | od -An -tx1 | tr -d ' \n' | grep -qi '^504b'
           node - <<'NODE'
           const fs=require('fs'),cp=require('child_process'),r=require('./.github/release-request.json');
