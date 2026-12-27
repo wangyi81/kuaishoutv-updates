@@ -19,7 +19,21 @@ jobs:
       - name: Download APK and update manifest
         run: |
           set -euo pipefail
-          curl -4 -fL --connect-timeout 15 --max-time 180 --retry 2 --retry-delay 2 -o /tmp/app.apk "$(node -p "require('./.github/release-request.json').apkUrl")"
+          REQ=.github/release-request.json
+          VN=$(node -p "require('./$REQ').versionName")
+          EXPECT=$(node -p "(require('./$REQ').sha256||'').toLowerCase()")
+          APK="apk/kuaishoutv-${VN}.apk"
+          HAVE=0
+          if [ -f "$APK" ] && [ -f apk/kuaishoutv-latest.apk ]; then
+            H1=$(sha256sum "$APK" | awk '{print $1}')
+            H2=$(sha256sum apk/kuaishoutv-latest.apk | awk '{print $1}')
+            if [ -n "$EXPECT" ] && [ "$H1" = "$EXPECT" ] && [ "$H2" = "$EXPECT" ]; then HAVE=1; fi
+          fi
+          if [ "$HAVE" = 1 ]; then
+            echo "APK already in repo and verified: $APK"
+            exit 0
+          fi
+          curl -4 -fL --connect-timeout 15 --max-time 180 --retry 2 --retry-delay 2 -o /tmp/app.apk "$(node -p "require('./$REQ').apkUrl")"
           ls -l /tmp/app.apk
           head -c 2 /tmp/app.apk | od -An -tx1 | tr -d ' \n' | grep -qi '^504b'
           node - <<'NODE'
@@ -45,7 +59,7 @@ jobs:
           NODE
           git add -A
           if ! git diff --cached --quiet; then
-            git -c user.name='KuaishouTV Release' -c user.email='release@local' commit -m "release: v$(node -p "require('./.github/release-request.json').versionName")"
+            git -c user.name='KuaishouTV Release' -c user.email='release@local' commit -m "release: v$(node -p "require('./$REQ').versionName")"
           fi
           git push origin HEAD:main
       - name: Check whether GitHub Release is allowed
