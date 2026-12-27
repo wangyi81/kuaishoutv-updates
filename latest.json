@@ -2,30 +2,29 @@
   "schema": 1,
   "appId": "com.kuaishoutv.tv",
   "appName": "快手TV",
-  "versionCode": 54,
-  "versionName": "2.5.33",
-  "size": 15153825,
-  "sha256": "a96110429c7e5ada2a6ed278d32e29618a77303ad6e0b309d0a73e4e04dc9e47",
-  "apkPath": "apk/kuaishoutv-2.5.33.apk",
+  "versionCode": 55,
+  "versionName": "2.5.34",
+  "size": 15186652,
+  "sha256": "ba6c5bc4bda40c7cf81994c8c0853c16f39ded99ca2076b6ce977ffdf18fa845",
+  "apkPath": "apk/kuaishoutv-2.5.34.apk",
   "latestApkPath": "apk/kuaishoutv-latest.apk",
-  "url": "https://aka.doubaocdn.com/s/tgcxR6JF8J",
+  "url": "https://aka.doubaocdn.com/s/KqV8qfW64k",
   "mirrors": [
-    "https://aka.doubaocdn.com/s/tgcxR6JF8J",
-    "https://gh-proxy.org/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.33.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.33.apk",
-    "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.33.apk",
-    "https://fastly.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.33.apk",
-    "https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.33.apk",
-    "https://wangyi81.github.io/kuaishoutv-updates/apk/kuaishoutv-2.5.33.apk"
+    "https://aka.doubaocdn.com/s/KqV8qfW64k",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.34.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.34.apk",
+    "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.34.apk",
+    "https://fastly.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.34.apk",
+    "https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.34.apk",
+    "https://wangyi81.github.io/kuaishoutv-updates/apk/kuaishoutv-2.5.34.apk"
   ],
-  "notes": "重做搜索「猜你想搜」：在搜索框输入关键词、还没点搜索时，下方实时显示联想候选词，遥控器按「下」选择、按「确定」直接搜索\n联想词来自输入前缀匹配的历史/热搜词、快手接口关联词、相关用户昵称和搜索结果标签，边打字边更新\n移除之前误解的搜索结果内「关联搜索」词块，恢复干净的搜索结果列表\n保留 2.5.32 更新下载卡 0% 修复与直连 CDN 下载、2.5.31 之后的全部功能",
+  "notes": "刷视频弹幕改用快手手机端真实时间轴弹幕：按视频出现时间滚动，带弹幕颜色与表情，不再使用评论区派生的伪弹幕\n本地纯算手机端 sig 与 __NS_sig3 签名，拉取真实弹幕支持分页与预取下一页；保留屏蔽词、合并重复、动态轨道、字号/速度/透明度设置\n保留 2.5.33 搜索框实时「猜你想搜」、2.5.32 更新下载卡 0% 修复、2.5.29 图文作品与公开点赞/收藏查看",
   "changelog": [
-    "重做搜索「猜你想搜」：在搜索框输入关键词、还没点搜索时，下方实时显示联想候选词，遥控器按「下」选择、按「确定」直接搜索",
-    "联想词来自输入前缀匹配的历史/热搜词、快手接口关联词、相关用户昵称和搜索结果标签，边打字边更新",
-    "移除之前误解的搜索结果内「关联搜索」词块，恢复干净的搜索结果列表",
-    "保留 2.5.32 更新下载卡 0% 修复与直连 CDN 下载、2.5.31 之后的全部功能"
+    "刷视频弹幕改用快手手机端真实时间轴弹幕：按视频出现时间滚动，带弹幕颜色与表情，不再使用评论区派生的伪弹幕",
+    "本地纯算手机端 sig 与 __NS_sig3 签名，拉取真实弹幕支持分页与预取下一页；保留屏蔽词、合并重复、动态轨道、字号/速度/透明度设置",
+    "保留 2.5.33 搜索框实时「猜你想搜」、2.5.32 更新下载卡 0% 修复、2.5.29 图文作品与公开点赞/收藏查看"
   ],
   "force": false,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-26T06:35:52.183Z"
+  "publishedAt": "2026-12-27T11:47:05.312Z"
 }
