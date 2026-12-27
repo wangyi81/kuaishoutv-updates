@@ -4,7 +4,7 @@
   "versionName": "2.5.34",
   "size": 15186652,
   "sha256": "ba6c5bc4bda40c7cf81994c8c0853c16f39ded99ca2076b6ce977ffdf18fa845",
-  "revision": 12,
+  "revision": 13,
   "createRelease": true,
   "changelog": [
     "刷视频弹幕改用快手手机端真实时间轴弹幕：按视频出现时间滚动，带弹幕颜色与表情，不再使用评论区派生的伪弹幕",
