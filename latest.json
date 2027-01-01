@@ -2,32 +2,32 @@
   "schema": 1,
   "appId": "com.kuaishoutv.tv",
   "appName": "快手TV",
-  "versionCode": 61,
-  "versionName": "2.5.40",
+  "versionCode": 63,
+  "versionName": "2.5.42",
   "size": 15186652,
-  "sha256": "4f6b85eee7195113071c1e744b3dba033cde09ddccc47ae5ea9a44ad5cb84851",
-  "apkPath": "apk/kuaishoutv-2.5.40.apk",
+  "sha256": "206162950f6473f4049ac75091e08c8a4f3808c07286036effdf34ee219773c1",
+  "apkPath": "apk/kuaishoutv-2.5.42.apk",
   "latestApkPath": "apk/kuaishoutv-latest.apk",
-  "url": "https://aka.doubaocdn.com/s/6nbKzHI5nU",
+  "url": "https://aka.doubaocdn.com/s/aUTXkaijoi",
   "mirrors": [
-    "https://aka.doubaocdn.com/s/6nbKzHI5nU",
-    "https://gh-proxy.org/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.40.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.40.apk",
-    "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.40.apk",
-    "https://fastly.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.40.apk",
-    "https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.40.apk",
-    "https://wangyi81.github.io/kuaishoutv-updates/apk/kuaishoutv-2.5.40.apk"
+    "https://aka.doubaocdn.com/s/aUTXkaijoi",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.42.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.42.apk",
+    "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.42.apk",
+    "https://fastly.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.42.apk",
+    "https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.42.apk",
+    "https://wangyi81.github.io/kuaishoutv-updates/apk/kuaishoutv-2.5.42.apk"
   ],
-  "notes": "搜索页删除固定“大家都在搜”词条（美食、搞笑、游戏等），只保留搜索历史与输入时的官方搜索联想\n刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容\n扫码推送 Cookie 页可查看电视当前已保存的完整 Cookie，并支持手机端复制\n优化电视端快速连切视频的流畅度与预缓存\n默认最高画质（超清优先），移除自动降档与帧率限制；优化视频“声音正常但画面定格”的恢复链路\n搜索联想改为快手官方输入联想接口，输入时实时返回官方候选词，不再由客户端自行拼装",
+  "notes": "弹幕设置新增“顶部10%”显示区域选项，按钮改为全宽自适应显示，不再被截断\n设置页拆分为账号登录、界面与通用、播放设置、弹幕设置、关于与更新、用户协议；播放与弹幕各自支持恢复默认\n搜索页删除固定“大家都在搜”词条（美食、搞笑、游戏等），只保留搜索历史与输入时的官方搜索联想\n搜索联想改为快手官方输入联想接口，输入时实时返回官方候选词，不再由客户端自行拼装\n默认最高画质（超清优先），不自动降档、不限制帧率；优化“声音正常但画面定格”恢复链路\n刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容；扫码推送页支持查看并复制电视当前 Cookie",
   "changelog": [
+    "弹幕设置新增“顶部10%”显示区域选项，按钮改为全宽自适应显示，不再被截断",
+    "设置页拆分为账号登录、界面与通用、播放设置、弹幕设置、关于与更新、用户协议；播放与弹幕各自支持恢复默认",
     "搜索页删除固定“大家都在搜”词条（美食、搞笑、游戏等），只保留搜索历史与输入时的官方搜索联想",
-    "刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容",
-    "扫码推送 Cookie 页可查看电视当前已保存的完整 Cookie，并支持手机端复制",
-    "优化电视端快速连切视频的流畅度与预缓存",
-    "默认最高画质（超清优先），移除自动降档与帧率限制；优化视频“声音正常但画面定格”的恢复链路",
-    "搜索联想改为快手官方输入联想接口，输入时实时返回官方候选词，不再由客户端自行拼装"
+    "搜索联想改为快手官方输入联想接口，输入时实时返回官方候选词，不再由客户端自行拼装",
+    "默认最高画质（超清优先），不自动降档、不限制帧率；优化“声音正常但画面定格”恢复链路",
+    "刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容；扫码推送页支持查看并复制电视当前 Cookie"
   ],
   "force": false,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2027-01-01T08:21:42.640Z"
+  "publishedAt": "2027-01-01T14:52:20.070Z"
 }
