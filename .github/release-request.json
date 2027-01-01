@@ -4,8 +4,8 @@
   "versionName": "2.5.40",
   "size": 15186652,
   "sha256": "4f6b85eee7195113071c1e744b3dba033cde09ddccc47ae5ea9a44ad5cb84851",
-  "revision": 16,
-  "createRelease": false,
+  "revision": 17,
+  "createRelease": true,
   "changelog": [
     "搜索页删除固定“大家都在搜”词条（美食、搞笑、游戏等），只保留搜索历史与输入时的官方搜索联想",
     "刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容",
