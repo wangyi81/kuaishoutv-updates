@@ -1,14 +1,16 @@
 {
-  "apkUrl": "https://aka.doubaocdn.com/s/KqV8qfW64k",
-  "versionCode": 55,
-  "versionName": "2.5.34",
+  "apkUrl": "https://aka.doubaocdn.com/s/RFjMxkolAJ",
+  "versionCode": 60,
+  "versionName": "2.5.39",
   "size": 15186652,
-  "sha256": "ba6c5bc4bda40c7cf81994c8c0853c16f39ded99ca2076b6ce977ffdf18fa845",
-  "revision": 13,
-  "createRelease": true,
+  "sha256": "8a35377b7a5af8b4df14d395fc3de1116e6124bdbbaf7c8bdfa51d341716fa88",
+  "revision": 14,
+  "createRelease": false,
   "changelog": [
-    "刷视频弹幕改用快手手机端真实时间轴弹幕：按视频出现时间滚动，带弹幕颜色与表情，不再使用评论区派生的伪弹幕",
-    "本地纯算手机端 sig 与 __NS_sig3 签名，拉取真实弹幕支持分页与预取下一页；保留屏蔽词、合并重复、动态轨道、字号/速度/透明度设置",
-    "保留 2.5.33 搜索框实时「猜你想搜」、2.5.32 更新下载卡 0% 修复、2.5.29 图文作品与公开点赞/收藏查看"
+    "刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容",
+    "扫码推送 Cookie 页可查看电视当前已保存的完整 Cookie，并支持手机端复制",
+    "优化电视端快速连切视频的流畅度与预缓存",
+    "默认最高画质（超清优先），移除自动降档与帧率限制；优化视频“声音正常但画面定格”的恢复链路",
+    "搜索联想改为快手官方输入联想接口，输入时实时返回官方候选词，不再由客户端自行拼装"
   ]
 }
