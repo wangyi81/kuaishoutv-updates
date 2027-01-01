@@ -1,10 +1,10 @@
 {
-  "apkUrl": "https://aka.doubaocdn.com/s/aUTXkaijoi",
+  "apkUrl": "https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/5738e6e18e204d53b4510fccf57740b9.apk?lk3s=8e244e95&rcl=20270101224508458F48CB273AABA93066&rrcfp=cb23d0ed&x-expires=1799419682&x-signature=TxUx3gMcu9lPYLyutUroHkHqp%2B8%3D",
   "versionCode": 63,
   "versionName": "2.5.42",
   "size": 15186652,
   "sha256": "206162950f6473f4049ac75091e08c8a4f3808c07286036effdf34ee219773c1",
-  "revision": 18,
+  "revision": 19,
   "createRelease": true,
   "changelog": [
     "弹幕设置新增“顶部10%”显示区域选项，按钮改为全宽自适应显示，不再被截断",
