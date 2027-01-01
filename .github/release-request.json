@@ -1,12 +1,13 @@
 {
-  "apkUrl": "https://aka.doubaocdn.com/s/RFjMxkolAJ",
-  "versionCode": 60,
-  "versionName": "2.5.39",
+  "apkUrl": "https://aka.doubaocdn.com/s/NZRoPsn730",
+  "versionCode": 61,
+  "versionName": "2.5.40",
   "size": 15186652,
-  "sha256": "8a35377b7a5af8b4df14d395fc3de1116e6124bdbbaf7c8bdfa51d341716fa88",
-  "revision": 14,
+  "sha256": "4f6b85eee7195113071c1e744b3dba033cde09ddccc47ae5ea9a44ad5cb84851",
+  "revision": 15,
   "createRelease": false,
   "changelog": [
+    "搜索页删除固定“大家都在搜”词条（美食、搞笑、游戏等），只保留搜索历史与输入时的官方搜索联想",
     "刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容",
     "扫码推送 Cookie 页可查看电视当前已保存的完整 Cookie，并支持手机端复制",
     "优化电视端快速连切视频的流畅度与预缓存",
