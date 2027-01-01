@@ -8,9 +8,9 @@
   "sha256": "4f6b85eee7195113071c1e744b3dba033cde09ddccc47ae5ea9a44ad5cb84851",
   "apkPath": "apk/kuaishoutv-2.5.40.apk",
   "latestApkPath": "apk/kuaishoutv-latest.apk",
-  "url": "https://aka.doubaocdn.com/s/NZRoPsn730",
+  "url": "https://aka.doubaocdn.com/s/6nbKzHI5nU",
   "mirrors": [
-    "https://aka.doubaocdn.com/s/NZRoPsn730",
+    "https://aka.doubaocdn.com/s/6nbKzHI5nU",
     "https://gh-proxy.org/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.40.apk",
     "https://gh-proxy.com/https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.40.apk",
     "https://cdn.jsdelivr.net/gh/wangyi81/kuaishoutv-updates@main/apk/kuaishoutv-2.5.40.apk",
@@ -18,15 +18,16 @@
     "https://raw.githubusercontent.com/wangyi81/kuaishoutv-updates/main/apk/kuaishoutv-2.5.40.apk",
     "https://wangyi81.github.io/kuaishoutv-updates/apk/kuaishoutv-2.5.40.apk"
   ],
-  "notes": "搜索页删除固定“大家都在搜”词条（美食、搞笑、游戏等），只保留搜索历史与输入时的官方搜索联想\n刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容\n扫码推送 Cookie 页可查看电视当前已保存的完整 Cookie，并支持手机端复制\n默认最高画质（超清优先），移除自动降档与帧率限制；优化视频“声音正常但画面定格”的恢复链路\n搜索联想改为快手官方输入联想接口，输入时实时返回官方候选词，不再由客户端自行拼装",
+  "notes": "搜索页删除固定“大家都在搜”词条（美食、搞笑、游戏等），只保留搜索历史与输入时的官方搜索联想\n刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容\n扫码推送 Cookie 页可查看电视当前已保存的完整 Cookie，并支持手机端复制\n优化电视端快速连切视频的流畅度与预缓存\n默认最高画质（超清优先），移除自动降档与帧率限制；优化视频“声音正常但画面定格”的恢复链路\n搜索联想改为快手官方输入联想接口，输入时实时返回官方候选词，不再由客户端自行拼装",
   "changelog": [
     "搜索页删除固定“大家都在搜”词条（美食、搞笑、游戏等），只保留搜索历史与输入时的官方搜索联想",
     "刷视频弹幕只显示用户主动发送的真实时间轴弹幕，过滤评论区派生内容",
     "扫码推送 Cookie 页可查看电视当前已保存的完整 Cookie，并支持手机端复制",
+    "优化电视端快速连切视频的流畅度与预缓存",
     "默认最高画质（超清优先），移除自动降档与帧率限制；优化视频“声音正常但画面定格”的恢复链路",
     "搜索联想改为快手官方输入联想接口，输入时实时返回官方候选词，不再由客户端自行拼装"
   ],
   "force": false,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2027-01-01T08:20:00.000Z"
+  "publishedAt": "2027-01-01T08:21:42.640Z"
 }
